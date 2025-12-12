@@ -17,7 +17,7 @@ Open http://localhost:3001
 
 | Tab | What It Shows |
 |-----|---------------|
-| **Overview** | Hotspot treemap (D3.js), anomalies, golden rules |
+| **Overview** | Hotspot treemap, anomalies, golden rules summary |
 | **Heuristics** | All patterns with confidence, promote/demote |
 | **Graph** | Interactive knowledge graph visualization |
 | **Runs** | Agent execution history, retry failed runs |
@@ -36,6 +36,65 @@ The top bar shows real-time metrics:
 - **Golden Rules** - Constitutional principles
 - **Hotspots** - High-activity code locations
 - **Queries** - Building queries made
+
+---
+
+## Overview (Hot Spots)
+
+The Overview tab shows a treemap visualization of file activity across your codebase.
+
+### Hot Spots Treemap
+
+Files are displayed as colored rectangles sized by activity level:
+
+| Color | Heat Level | Meaning |
+|-------|------------|---------|
+| Green | Low | Minimal recent activity |
+| Yellow | Medium | Moderate activity |
+| Orange | High | Significant activity |
+| Red | Critical | Very high activity, potential concern |
+
+### Hotspot Details
+
+Click any file block to see:
+
+| Field | Description |
+|-------|-------------|
+| **Trail Count** | Number of pheromone trails to this file |
+| **Total Strength** | Combined strength score (0.0-1.0) |
+| **Agents** | Which agents touched this file |
+| **Scents** | Activity classification (hot, warm, cold) |
+| **First/Last Activity** | Timestamp range |
+
+### Anomalies Panel
+
+Shows warnings about heuristic violations:
+- Patterns that were violated during sessions
+- Click to see which heuristic and context
+
+### Golden Rules Panel
+
+Quick reference of your constitutional principles - the highest-confidence patterns that guide all sessions.
+
+### Scent Filter
+
+Use "All Scents" dropdown to filter by activity level:
+- **hot** - Recently active files
+- **warm** - Moderately recent
+- **cold** - Older activity
+
+---
+
+## Heuristics View
+
+Browse all learned patterns with their confidence scores.
+
+### Features
+- **Search** patterns by keyword
+- **Sort** by confidence, date, domain
+- **Promote** high-confidence patterns to Golden Rules
+- **Demote** patterns that are no longer valid
+- **Edit** pattern descriptions
 
 ---
 
@@ -139,4 +198,5 @@ The dashboard operates **without consuming API tokens** - it reads directly from
 | Dashboard won't start | Check ports 8888 (backend) and 3001 (frontend) aren't in use |
 | No data showing | Ensure you've run sessions that created heuristics/learnings |
 | Graph empty | Check that heuristics exist in the Heuristics tab first |
+| Hotspots empty | Run some agent tasks to generate pheromone trails |
 | WebSocket disconnects | Refresh the page; backend may have restarted |
