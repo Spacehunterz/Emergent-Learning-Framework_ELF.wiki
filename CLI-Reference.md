@@ -1,5 +1,68 @@
 # CLI Reference
 
+## Slash Commands
+
+### /checkin
+Load context and start your learning session:
+
+```bash
+/checkin
+```
+
+Displays:
+- Dashboard at http://localhost:3001
+- Golden rules (constitutional principles)
+- Domain-specific heuristics
+- Recent learnings
+- Session continuity notes from previous `/checkout`
+
+**When to use:** Start of every session
+
+### /checkout
+Record session learnings and complete the learning cycle:
+
+```bash
+/checkout
+```
+
+Prompts for:
+- Postmortems on active plans
+- Reusable patterns discovered
+- Failures and root causes
+- Quick notes for next session
+
+Stores learnings in database + markdown for future discovery.
+
+**When to use:** Before ending your session
+
+See [Checkout](Checkout) for detailed documentation.
+
+### /search
+Search your session history with natural language:
+
+```bash
+/search what was my last prompt?
+/search what was I working on yesterday?
+/search find prompts about git
+/search when did I last check in?
+```
+
+Type `/search` followed by any question in plain English. Claude will search your session logs and answer based on your conversation history.
+
+**Token Usage:** ~500 tokens for quick lookups, scales with how much history you request.
+
+### /swarm
+Coordinate multi-agent workflows (Pro/Max plans only):
+
+```bash
+/swarm investigate the authentication system
+/swarm optimize database queries
+```
+
+Automatically selects specialized agents and coordinates their work.
+
+---
+
 ## Query Commands
 
 ```bash
@@ -70,21 +133,7 @@ asyncio.run(main())
 | `await qs.get_invariants(domain)` | Get invariants |
 | `await qs.validate_database()` | Validate DB integrity |
 
-## Session Search
-
-Search your session history with natural language using the `/search` slash command:
-
-```
-/search what was my last prompt?
-/search what was I working on yesterday?
-/search find prompts about git
-/search when did I last check in?
-/search show me recent conversations
-```
-
-Type `/search` followed by any question in plain English. Claude will search your session logs and answer based on your conversation history.
-
-**Token Usage:** ~500 tokens for quick lookups, scales with how much history you request.
+---
 
 ## Recording Scripts
 
