@@ -9,6 +9,7 @@ Welcome to the ELF documentation. This wiki contains detailed guides for all fea
 | [Installation](Installation) | Prerequisites, install options, troubleshooting |
 | [Configuration](Configuration) | CLAUDE.md, settings.json, hooks setup |
 | [Dashboard](Dashboard) | Visual monitoring, tabs, themes |
+| [Checkin](Checkin) | `/checkin` command - load context at session start |
 | [Checkout](Checkout) | `/checkout` command - record learnings before ending session |
 | [Swarm](Swarm) | Multi-agent coordination, personas |
 | [CLI Reference](CLI-Reference) | All query commands and slash commands |
